@@ -112,6 +112,16 @@ docker build -t customer-churn-prediction .
 docker run -p 8080:8080 --env-file .env customer-churn-prediction
 ```
 
+## To Dos - 
+1. Support more algorithms for traing
+2.Build this as a template for easy adoption of ML workflow using APIs.
+3. (for cost saving) as of now we are keeping evaluations in csv file, ideally move it to Cloud SQL or Big Query.
+4. Add corr() / correlation score's for finally selected features into performance evaluations.
+5. Add cloud logging (currently avoided) for cost optimizations.
+6. Better streamline te JSOn responses.
+7. Convert print statements to cloud logging. Make it more structured.
+8. Build a UI on top of APIs for ease of use and understanding.
+9. Replace Flask APIs by Fast APIs and make use of swagger UI.
 
 ## References:
 1. Original dataset and project info can be found [here](https://www.kaggle.com/datasets/muhammadshahidazeem/customer-churn-dataset) 

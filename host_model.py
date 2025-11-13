@@ -109,19 +109,19 @@ def compare_model_performances(
         prod_model_evaluation_df = prod_model_evaluation_df[prod_model_evaluation_df["Class"] == 1]
         stage_model_evaluation_df = stage_model_evaluation_df[stage_model_evaluation_df["Class"] == 1]
 
-        df_result = pd.DataFrame()
         for metric in comparison_metric:
-            df_result[f"Change_in_{metric}"] = prod_model_evaluation_df[metric] - stage_model_evaluation_df[metric]
+            delta = prod_model_evaluation_df[metric] - stage_model_evaluation_df[metric]
+            print(f"Change in {metric}: {delta}, Stage Score {stage_model_evaluation_df[metric].values}, Prod Score {prod_model_evaluation_df[metric].values}")
         
-            if(df_result[df_result[f"Change_in_{metric}"] > 0].empty is False):
-                print(f"for measure {metric}, Production model is better than satge model.")
+            if(delta.values[0] < 0):
+                print(f"for measure {metric}, Stage mode is better than production model.")
+                continue
             else:
-                print(f"for measure {metric}, Production model is NOT better than satge model. Not promoting the model.")
-                return False, f"for measure {metric}, Production model is NOT better than satge model. Not promoting the model."
-        
-        print(f"Model Performance Comparison:\n{df_result}")
-        return True, "Production model performance is better than stage model performance."
-
+                print(f"for measure {metric}, Stage mode is NOT better than production model. Not promoting the new model.")
+                return False, f"for measure {metric}, Stage mode is NOT better than production model. Not promoting the new model."
+            
+        return True, "Stage mode is better than production model."
+    
     except Exception as e:
         print(f"ERROR: Failed to compare model performances. Details: {e}")
         return False, f"ERROR: Failed to compare model performances. Details: {e}", pd.DataFrame() 
