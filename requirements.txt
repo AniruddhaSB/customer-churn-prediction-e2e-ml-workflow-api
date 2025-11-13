@@ -1,0 +1,11 @@
+uv
+python-dotenv
+numpy
+pandas
+scikit-learn
+Flask
+datetime
+joblib
+google-cloud-storage
+fsspec
+gcsfs
